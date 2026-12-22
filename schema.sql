@@ -43,3 +43,57 @@ CREATE TABLE coursees (
    ON UPDATE CASCADE;
 );
 
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'apprenant',
+    created_at DATE DEFAULT (CURRENT_DATE),
+
+    CHECK (role IN ('apprenant', 'admin'))
+);
+
+
+
+CREATE TABLE lessons (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    coursees_id INT NOT NULL,
+    titre VARCHAR(150) NOT NULL,
+    position INT NOT NULL,
+    duree_minutes INT NOT NULL,
+
+    UNIQUE (coursees_id, position),
+
+    CHECK (duree_minutes > 0),
+
+    FOREIGN KEY (coursees_id)
+        REFERENCES coursees(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+
+
+CREATE TABLE enrollments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    coursees_id INT NOT NULL,
+    enrolled_at DATE DEFAULT (CURRENT_DATE),
+    progress INT NOT NULL DEFAULT 0,
+
+    UNIQUE (user_id, coursees_id),
+
+    CHECK (progress BETWEEN 0 AND 100),
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+
+    FOREIGN KEY (coursees_id)
+        REFERENCES coursees(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
