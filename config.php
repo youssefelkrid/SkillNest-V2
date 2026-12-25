@@ -14,9 +14,8 @@ try {
 
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    echo "Database connected successfully!";
+    
 
 } catch (PDOException $e) {
     die("Connection failed: " . $e->getMessage());
 }
-?>

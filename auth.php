@@ -1,3 +1,50 @@
+<?php
+session_start();
+
+require_once "config.php";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $email = htmlspecialchars($_POST["email"]);
+    $password = $_POST["password"];
+
+    $sql = "SELECT * FROM users WHERE email = :email";
+
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->execute([
+        "email" => $email
+    ]);
+
+  
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    if ($user) {
+
+        if (password_verify($password, $user["password"])) {
+
+            $_SESSION["user_id"] = $user["id"];
+            $_SESSION["nom"] = $user["nom"];
+            $_SESSION["role"] = $user["role"];
+
+            if ($user["role"] === "admin") {
+                header("Location: admin.php");
+                exit;
+            } else {
+                header("Location: apprenant.php");
+                exit;
+            }
+
+        } else {
+            echo "Mot de passe incorrect";
+        }
+
+    } else {
+        echo "Utilisateur introuvable";
+    }
+}
+
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -55,21 +102,7 @@
                        class="peer/register sr-only">
 
                 <!-- Tabs -->
-                <div class="grid grid-cols-2 bg-slate-100 rounded-xl p-1 mb-8">
-
-                    <label for="login"
-                           class="text-center py-3 rounded-lg cursor-pointer font-semibold text-slate-500
-                           peer-checked/login:bg-indigo-600 peer-checked/login:text-white">
-                        Connexion
-                    </label>
-
-                    <label for="register"
-                           class="text-center py-3 rounded-lg cursor-pointer font-semibold text-slate-500
-                           peer-checked/register:bg-indigo-600 peer-checked/register:text-white">
-                        Inscription
-                    </label>
-
-                </div>
+                
 
                 <!-- Forms container -->
                 <div class="has-[#login:checked]:[&_.login-form]:block
