@@ -97,42 +97,78 @@ VALUES
 
 INSERT INTO enrollments (user_id, coursees_id, progress)
 VALUES
--- Ahmed (ID 11)
+
 (11, 1, 100),
 (11, 3, 60),
 (11, 4, 20),
 
--- Sara (ID 12)
+
 (12, 1, 100),
 (12, 5, 80),
 (12, 7, 30),
 
--- Youssef (ID 13)
+
 (13, 3, 50),
 (13, 4, 100),
 (13, 6, 40),
 
--- Hamza (ID 14)
+
 (14, 5, 70),
 (14, 6, 20),
 (14, 7, 0),
 
--- Salma (ID 15)
+
 (15, 1, 90),
 (15, 11, 50),
 (15, 12, 10),
 
--- Omar (ID 16)
+
 (16, 3, 100),
 (16, 7, 80),
 (16, 8, 30),
 
--- Imane (ID 17)
+
 (17, 4, 60),
 (17, 5, 40),
 (17, 11, 0),
 
--- Mehdi (ID 18)
+
 (18, 6, 100),
 (18, 8, 70),
 (18, 19, 20);
+
+-- En tant qu'apprenant, je veux voir les cours publiés avec le nom de leur catégorie, les leçons d'un cours dans l'ordre et la liste de mes cours avec ma progression.
+
+SELECT
+    c.id,
+    c.titre,
+    cat.nom AS categorie
+FROM coursees c
+INNER JOIN categories cat
+    ON c.category_id = cat.id
+WHERE c.statut = 'publie';
+-- +----+-----------------------+-----------------+
+-- | id | titre                 | categorie       |
+-- +----+-----------------------+-----------------+
+-- |  1 | HTML5                 | Web Development |
+-- |  3 | JavaScript            | Programmation   |
+-- |  4 | PHP                   | Programmation   |
+-- |  5 | Python                | Programmation   |
+-- |  6 | Java                  | Programmation   |
+-- |  7 | MySQL                 | Base de donnes  |
+-- |  8 | PostgreSQL            | Base de donnes  |
+-- |  9 | MongoDB               | Base de donnes  |
+-- | 10 | SQL Avance            | Base de donnes  |
+-- | 11 | Photoshop             | Design          |
+-- | 12 | Illustrator           | Design          |
+-- | 13 | UI Design             | Design          |
+-- | 14 | Figma                 | Design          |
+-- | 15 | Marketing Digital     | Marketing       |
+-- | 16 | SEO                   | Marketing       |
+-- | 17 | Social Media          | Marketing       |
+-- | 18 | Google Ads            | Marketing       |
+-- | 19 | Cybersecurite         | Cyberscurit     |
+-- | 20 | Linux Security        | Cyberscurit     |
+-- | 26 | Python pour debutants | Programmation   |
+-- +----+-----------------------+-----------------+
+
