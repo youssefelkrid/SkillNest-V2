@@ -172,3 +172,19 @@ WHERE c.statut = 'publie';
 -- | 26 | Python pour debutants | Programmation   |
 -- +----+-----------------------+-----------------+
 
+-- les leçons d'un cours dans l'ordre et la liste de mes cours avec ma progression
+SELECT
+    id,
+    titre,
+    position,
+    duree_minutes
+FROM lessons
+WHERE coursees_id = 4
+ORDER BY position ASC;
+-- +----+---------------------------+----------+---------------+
+-- | id | titre                     | position | duree_minutes |
+-- +----+---------------------------+----------+---------------+
+-- | 25 | Introduction au PHP       |        1 |            20 |
+-- | 26 | Variables et tableaux PHP |        2 |            35 |
+-- | 27 | Fonctions PHP             |        3 |            45 |
+-- +----+---------------------------+----------+---------------+

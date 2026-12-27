@@ -1,4 +1,35 @@
+<?php
 
+require_once "config.php";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $titre = trim($_POST["titre"]);
+    $formateur = trim($_POST["formateur"]);
+    $niveau = $_POST["niveau"];
+    $description = $_POST["description"];
+    $duree_heures = $_POST["duree_heures"];
+    $category_id = $_POST["category_id"];
+
+    $requet = "INSERT INTO coursees
+               (titre, formateur, niveau, description ,duree_heures, category_id)
+               VALUES
+               (:titre, :formateur, :niveau, :description , :duree_heures, :category_id)";
+
+    $preparerequet = $pdo->prepare($requet);
+
+    $preparerequet->execute([
+        "titre" => $titre,
+        "formateur" => $formateur,
+        "niveau" => $niveau,
+        "description" => $description,
+        "duree_heures" => $duree_heures,
+        "category_id" => $category_id
+    ]);
+
+    echo "Cours ajouté avec succès !";
+}
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -108,7 +139,7 @@
                     </div>
 
                     <a href="#add-course"
-                       class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg font-semibold">
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg font-semibold">
                         + Ajouter un cours
                     </a>
                 </div>
@@ -199,20 +230,16 @@
                         <label class="block text-sm font-medium text-slate-700 mb-2">
                             Titre du cours
                         </label>
-                        <input type="text"
-                               name="titre"
-                               placeholder="Exemple : Laravel"
-                               class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-500">
+                        <input type="text" name="titre" placeholder="Exemple : Laravel"
+                            class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-500">
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-2">
-                            Description
+                            description
                         </label>
-                        <textarea name="description"
-                                  rows="3"
-                                  placeholder="Description du cours..."
-                                  class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-500"></textarea>
+                        <textarea name="description" rows="3" placeholder="Description du cours..."
+                            class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-500"></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -221,10 +248,8 @@
                             <label class="block text-sm font-medium text-slate-700 mb-2">
                                 Formateur
                             </label>
-                            <input type="text"
-                                   name="formateur"
-                                   placeholder="Nom du formateur"
-                                   class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-500">
+                            <input type="text" name="formateur" placeholder="Nom du formateur"
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-500">
                         </div>
 
                         <div>
@@ -232,18 +257,38 @@
                                 Niveau
                             </label>
                             <select name="niveau"
-                                    class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-500">
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-500">
                                 <option value="">Choisir un niveau</option>
                                 <option value="debutant">Débutant</option>
                                 <option value="intermediaire">Intermédiaire</option>
                                 <option value="avance">Avancé</option>
                             </select>
                         </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">
+                                category
+                            </label>
+                            <select name="category_id"
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-500">
+                                <option value="">Choisir un niveau</option>
+                                <option value="1">Programmation</option>
+                                <option value="2">Web Development</option>
+                                <option value="3">Design</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">
+                                Durée
+                            </label>
+                            <input type="number" name="duree_heures" placeholder="Nom du formateur"
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-500">
+                        </div>
+
 
                     </div>
 
                     <button type="submit"
-                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold">
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold">
                         Ajouter le cours
                     </button>
 
@@ -276,4 +321,5 @@
     </div>
 
 </body>
+
 </html>
