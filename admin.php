@@ -29,6 +29,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     echo "Cours ajouté avec succès !";
 }
+$sql = "SELECT id, titre, formateur, niveau
+        FROM coursees
+        ORDER BY id ASC";
+
+$stmt = $pdo->query($sql);
+
+$courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -157,53 +164,41 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 <th class="py-4 px-3">Actions</th>
                             </tr>
                         </thead>
-
                         <tbody class="text-slate-700">
 
-                            <tr class="border-b">
-                                <td class="py-4 px-3">1</td>
-                                <td class="py-4 px-3 font-semibold">HTML5</td>
-                                <td class="py-4 px-3">Ahmed</td>
-                                <td class="py-4 px-3">Débutant</td>
-                                <td class="py-4 px-3">
-                                    <button type="button" class="text-blue-600 font-medium mr-3">
-                                        Modifier
-                                    </button>
-                                    <button type="button" class="text-red-600 font-medium">
-                                        Supprimer
-                                    </button>
-                                </td>
-                            </tr>
+                            <?php foreach ($courses as $course): ?>
 
-                            <tr class="border-b">
-                                <td class="py-4 px-3">3</td>
-                                <td class="py-4 px-3 font-semibold">JavaScript</td>
-                                <td class="py-4 px-3">Sara</td>
-                                <td class="py-4 px-3">Intermédiaire</td>
-                                <td class="py-4 px-3">
-                                    <button type="button" class="text-blue-600 font-medium mr-3">
-                                        Modifier
-                                    </button>
-                                    <button type="button" class="text-red-600 font-medium">
-                                        Supprimer
-                                    </button>
-                                </td>
-                            </tr>
+                                <tr class="border-b">
 
-                            <tr class="border-b">
-                                <td class="py-4 px-3">4</td>
-                                <td class="py-4 px-3 font-semibold">PHP</td>
-                                <td class="py-4 px-3">Youssef</td>
-                                <td class="py-4 px-3">Débutant</td>
-                                <td class="py-4 px-3">
-                                    <button type="button" class="text-blue-600 font-medium mr-3">
-                                        Modifier
-                                    </button>
-                                    <button type="button" class="text-red-600 font-medium">
-                                        Supprimer
-                                    </button>
-                                </td>
-                            </tr>
+                                    <td class="py-4 px-3">
+                                        <?= $course["id"] ?>
+                                    </td>
+
+                                    <td class="py-4 px-3 font-semibold">
+                                        <?= htmlspecialchars($course["titre"]) ?>
+                                    </td>
+
+                                    <td class="py-4 px-3">
+                                        <?= htmlspecialchars($course["formateur"]) ?>
+                                    </td>
+
+                                    <td class="py-4 px-3">
+                                        <?= htmlspecialchars($course["niveau"]) ?>
+                                    </td>
+
+                                    <td class="py-4 px-3">
+                                        <button type="button" class="text-blue-600 font-medium mr-3">
+                                            Modifier
+                                        </button>
+
+                                        <button type="button" class="text-red-600 font-medium">
+                                            Supprimer
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                            <?php endforeach; ?>
 
                         </tbody>
 
